@@ -1,5 +1,5 @@
 # Links in an archive
-In a Trilium document, the content of a note refers to other notes by their identifiers. In text notes and Markdown notes, the export replaces most of these references with relative paths, so that a browser or a Markdown viewer can follow them. The import does the opposite. Embedded notes, and the references in all other types of notes, keep the identifiers.
+In a Trilium document, the content of a note refers to other notes by their identifiers. In text notes and Markdown notes, the export replaces most of these references with relative paths, so that a browser or a Markdown viewer can follow them. The import turns these paths into references again. Embedded notes, and the references in all other types of notes, keep the identifiers.
 
 ## Links in text notes
 
@@ -25,17 +25,17 @@ A link with the class `reference-link` shows the current title of its target in 
 
 ### Paths
 
-A path is relative to the folder of the file that has the link. `../` leads one folder up. Every name in the path is percent-encoded in UTF-8: a space is `%20` and `&` is `%26`. Only `A-Z`, `a-z`, `0-9` and the characters `-_.!~*'()` stay as they are.
+A path is relative to the folder of the file containing the link. `../` leads one folder up. Every name in the path is percent-encoded in UTF-8: a space is `%20` and `&` is `%26`. The characters `A-Z`, `a-z`, `0-9` and `-_.!~*'()` aren't encoded.
 
 The pictures of the note itself are an exception. Their address is only the name of the file, and Trilium doesn't encode it completely:
 
 | Address | Encoding | Example |
 | --- | --- | --- |
-| `src`, `data-image` and `data-favicon` | None. In an HTML file, even an `&` stays as it is. In a Markdown file, it is `&amp;`. | `<img src="Ready to 100%_photo #1.png">` |
+| `src`, `data-image` and `data-favicon` | None. In an HTML file, not even an `&` is encoded. In a Markdown file, it is `&amp;`. | `<img src="Ready to 100%_photo #1.png">` |
 | `![description](address)` in a [Markdown file](#links-in-the-markdown-format) | Only spaces are `%20`. | `![](Ready%20to%20100%_photo%20#1.png)` |
 | `![description](address)` in a [Markdown note](#links-in-markdown-notes) | None | `![](Ready to 100%_photo #1.png)` |
 
-For this reason, first [compare the address with the names of the attachments](#finding-the-target-of-a-link). In a Markdown file, a parser can change the address, for example `%` into `%25`. In a Markdown note, a parser doesn't recognize the picture if the name has a space. Prepare the source of a Markdown note before you parse it: where `](`, the `dataFileName` of an attachment and `)` follow each other, percent-encode the name.
+For this reason, first [compare the address with the names of the attachments](#finding-the-target-of-a-link). In a Markdown file, a parser can change the address, for example `%` into `%25`. In a Markdown note, a parser doesn't recognize the picture if the name has a space. Prepare the source of a Markdown note before you parse it: wherever an attachment's `dataFileName` appears between `](` and `)`, percent-encode the name.
 
 ### Places in a note
 
@@ -51,7 +51,7 @@ The values are percent-encoded: `?bookmark=set%20up` leads to `<a id="set up"></
 
 ### Links in the Markdown format
 
-In [Markdown files](Note%20content.md?bookmark=markdown-files), links and pictures have the syntax of Markdown, `[text](path)` and `![description](path)`, with the same paths. A parenthesis in an address has a `\` before it. The import also makes a link of an address such as `https://example.com` in the text.
+In [Markdown files](Note%20content.md?bookmark=markdown-files), links and pictures have the syntax of Markdown, `[text](path)` and `![description](path)`, with the same paths. A parenthesis in an address has a `\` before it. The import also turns an address in the text, such as `https://example.com`, into a link.
 
 Parts that Markdown can't express are HTML elements with the attributes from [the first table](#links-in-text-notes). These are links with the class `reference-link`, pictures in a `<figure>` or with a size, embedded notes and link previews. In a collapsible block, and in a table without a header row, all other links and pictures are HTML elements too. A parser [can change the text](Note%20content.md?bookmark=markdown-files) of a link with the class `reference-link`, so read this text from the source of the file, as HTML. Look for both forms, but not in code and in formulas, where `[a](b)` is ordinary text.
 
@@ -63,7 +63,7 @@ A parenthesis in a path has no `\` before it there, so a Markdown parser ends th
 
 ## Finding the target of a link
 
-1.  For a picture, including those in `data-image` and `data-favicon`, compare the whole address with the `dataFileName` of each attachment of the note, first as they are, and then both decoded. A `%` that doesn't start an encoded character stays as it is. If one is equal, it is the target.
+1.  For a picture, including those in `data-image` and `data-favicon`, compare the whole address with the `dataFileName` of each attachment of the note, first as they are, and then both decoded. A `%` that doesn't start an encoded character isn't decoded. If one of the names matches, that attachment is the target.
 2.  If the address is `#root`, or starts with `#root/` or `#root?`, the last identifier before the `?` is the target. `#root` alone is the note `root`, the top of the document. The parameter `attachmentId`, if there is one, names an attachment of the target. The target can be missing in the archive.
 3.  If the address starts with `#` and anything else, it leads to a place in the same note: `#late` leads to `<a id="late"></a>`. Compare the name with the `id` first as it is, and then decoded.
 4.  If the address starts with a scheme, such as `https:` or `mailto:`, or with `//`, it isn't part of the archive.
@@ -87,7 +87,7 @@ These forms work after the import, in text notes of both formats:
 | An embedded note | `<figure class="include-note" data-note-id="<note ID>" data-box-size="full">&nbsp;</figure>` |
 | An embedded attachment | `<figure class="include-note" data-attachment-id="<attachment ID>" data-box-size="full">&nbsp;</figure>` |
 
-*   A path and `#root/<note ID>` give the same link after the import. It is recommended to use the path, because it also works in a browser.
+*   A path and `#root/<note ID>` give the same link after the import. Use the path, because it also works in a browser.
 *   `data-box-size="full"` shows the whole content. The other values are `compact`, `resizable` and `expandable`, which [Include Note](https://docs.triliumnotes.org/user-guide/note-types/text/include-note) describes.
 *   Percent-encode every name in a path, even in `src`, and the value of every parameter. Leave only `A-Z`, `a-z`, `0-9`, `-`, `.`, `_` and `~` as they are.
 *   Write `../` only at the start of a path. A path that starts with `/` doesn't work.
@@ -104,7 +104,7 @@ The import writes each link in the form that Trilium uses, with the new identifi
 *   **A picture with an identifier**, such as `<img src="api/images/<note ID>/<name>">`, is taken for such a path in a text note, even if the note is in the archive. The relative path of the file with the picture works.
 *   **An address without `//` directly after the scheme**, such as `mailto:ana@example.com`, `tel:112` or `onenote:https://example.com`, is taken for a path, so it is lost too. The same applies to a scheme with other characters than letters, such as `s3://`. In a Markdown file, it also happens to an email address in the text, unless there is [a `\` before the `@`](Note%20content.md?bookmark=markdown-files). In an HTML file, single quotes keep the address, as in `href='mailto:ana@example.com'`, but only without [Safe import](Importing%20an%20archive.md?bookmark=safe-import).
 *   **An address with a scheme that Trilium doesn't know**, such as `vscode://file/a`, is removed from a text note by Safe import, and from a Markdown file in every import. Only the text of the link stays. In a Markdown note, the address stays. Examples of the schemes that Trilium knows are `http`, `https`, `mailto`, `tel`, `file`, `ftp`, `obsidian` and `zotero`.
-*   **A path with a `%` that doesn't start an encoded character** stays as it is, and leads to nothing.
+*   **A path with a `%` that doesn't start an encoded character** isn't replaced, and leads to nothing.
 *   **Paths that the export doesn't encode completely** are lost, too: the address of [a picture of the note itself](#paths) if the name of the file has a `%`, and in a Markdown note, every path with a parenthesis. A program that changes an archive can percent-encode these characters.
 *   **An attachment of another note** is copied. A link or a picture then uses the copy, which belongs to the note with the link. In a Markdown note, only a picture uses it. A picture that leads to [the picture of a diagram or a drawing](Note%20content.md?bookmark=pictures-of-notes), such as `mermaid-export.svg`, gets no copy, and shows the other note itself.
 *   **`#root/<note ID>?viewMode=attachments&attachmentId=<attachment ID>`** gets a new note ID, but the ID of the attachment stays. In `[text](address)` of a Markdown note, both stay. The relative path of the attachment file works in both types of notes.

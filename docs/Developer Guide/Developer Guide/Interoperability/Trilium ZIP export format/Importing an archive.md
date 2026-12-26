@@ -76,7 +76,7 @@ _Safe import_ protects the user from [active content](https://docs.triliumnotes.
 | Relations to notes outside the archive | They are left out, including the relations to `root`. Only a target whose identifier starts with `_` is kept. |
 | The values of all attributes | They are read as HTML: `&` becomes `&amp;`, `<` becomes `&lt;` and `>` becomes `&gt;`. An `&` before the name of an HTML character can become this character: `?page=2&section=4` becomes `?page=2§ion=4`. Everything that looks like a tag is removed, unless Trilium allows it in notes. No other form of these characters prevents this. |
 
-All titles, all attachments and the content of all other types stay as they are, including the source code of scripts.
+Safe import doesn't change titles, attachments or the content of other types, including the source code of scripts.
 
 ### Disabled attributes
 
@@ -99,7 +99,7 @@ noscript ol option p picture pre progress q rp s samp section small span strike 
 sup table tbody td template textarea tfoot th thead time tr track tt u ul var video wbr
 ```
 
-Two elements that older notes can have aren't in the list: `<font>`, and `<script type="math/tex">` for a formula. The user can change the list in the options. If the document was created before v0.104.0, the list doesn't have `<u>`, so underlined text loses its line.
+Two elements that older notes can have aren't in the list: `<font>`, and `<script type="math/tex">` for a formula. The user can change the list in the options. If the document was created before v0.104.0, the list doesn't have `<u>`, so underlined text loses its underlining.
 
 Only these attributes and styles stay:
 
@@ -128,8 +128,8 @@ Only these attributes and styles stay:
 | --- | --- | --- |
 | [Safe import](#safe-import) | On by default | Never |
 | Files [outside the metadata](#files-outside-the-metadata) | Notes of all types in [this table](#archives-without-metadata) | Image, Mermaid or file notes |
-| Notes with the relation `~template` | They stay as they are in the archive. | A note without children gets a copy of the children of its template. A note without content gets the content, the type and the MIME type of the template. For a collection with a built-in template, only the children make a difference. |
-| [Definitions](https://docs.triliumnotes.org/user-guide/advanced-usage/attributes/promoted-attributes) of relations with an inverse relation | Only the relations of the archive are created. | The import also creates the inverse relation, if the definition comes before the relation in the metadata. An archive from Trilium already has both directions, so one of them is there twice after the import. |
+| Notes with the relation `~template` | The import adds nothing from the template. | A note without children gets a copy of the children of its template. A note without content gets the content, the type and the MIME type of the template. For a collection with a built-in template, only the children make a difference. |
+| [Definitions](https://docs.triliumnotes.org/user-guide/advanced-usage/attributes/promoted-attributes) of relations with an inverse relation | Only the relations of the archive are created. | The import also creates the inverse relation, if the definition comes before the relation in the metadata. An archive from Trilium already has both directions, so one of them is duplicated after the import. |
 | Notes with the label `#sorted` in the archive | The children keep their positions, until a later change sorts them. | The import sorts the children. |
 | Scripts that react to new notes, such as `~runOnChildNoteCreation` of the selected note | They run, if [backend scripts are enabled](https://docs.triliumnotes.org/user-guide/scripts/security). | They run under the same condition. |
 | Scripts that react to new attributes | They don't run. | They run under the same condition. |
@@ -138,7 +138,7 @@ The other options of the import dialog, such as _Compress images_, have no effec
 
 ## When an import fails
 
-It is recommended to import a large archive below a new and empty note, because you can then delete all of its notes together.
+Import a large archive below a new and empty note, because you can then delete all of its notes together.
 
 Trilium saves the notes in batches. After each file, it saves the current batch if this batch has at least 200 entries of the ZIP file or 50 MiB. The last batch can be smaller. When all notes are saved, Trilium adds the attributes of the metadata.
 
@@ -157,7 +157,7 @@ Files and folders with the name `__MACOSX` at the root are ignored.
 
 ## Archives without metadata
 
-A ZIP file without `!!!meta.json` contains only files and folders. The import creates a note for each of them. This is the simplest way for a program that has only text and files, but no clones or attachments. It works only if the user imports the archive in the app. An import through ETAPI needs the metadata, because HTML and Markdown files become file notes without it.
+A ZIP file without `!!!meta.json` contains only files and folders. The import creates a note for each of them. This is the simplest way for a program that has only text and files, but no clones or attachments. It works only if the user imports the archive in the app. An import through ETAPI needs the metadata. If it is missing, HTML and Markdown files become file notes.
 
 | File | In the app, with the default options | Through ETAPI |
 | --- | --- | --- |

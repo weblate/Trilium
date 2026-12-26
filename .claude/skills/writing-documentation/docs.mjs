@@ -761,10 +761,13 @@ function readPage(page) {
 
 /** `md` without its code blocks and inline code, where a link is only an example. */
 function withoutCode(md) {
+    // `delimiter` is the run of backticks on both sides of a code span. The other matches, an
+    // escaped character and an unpaired run, are text.
+    const codeSpan = /\\.|(`+)(?!`).*?(?<!`)\1(?!`)|`+/g;
     let fenced = false;
     return md.split("\n").map((line) => {
         if (/^\s*```/.test(line)) { fenced = !fenced; return ""; }
-        return fenced ? "" : line.replace(/`[^`]*`/g, "");
+        return fenced ? "" : line.replace(codeSpan, (text, delimiter) => (delimiter ? "" : text));
     }).join("\n");
 }
 

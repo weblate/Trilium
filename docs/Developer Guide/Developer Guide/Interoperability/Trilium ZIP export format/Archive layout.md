@@ -52,9 +52,9 @@ A reader that uses the central directory of the ZIP file doesn't depend on this 
 
 *   The data file or the folder entry of a note must come before the files and folders of its children. In [the small archive](Writing%20an%20archive.md?bookmark=a-small-archive), for example, the folder entry `1/2/` comes before `1/2/3.html`.
 *   Every note needs a data file or a folder entry. If it has neither, the import stops with an error, or it ends without this note and the notes below it. If a note has a data file and children, the folder entry is optional.
-*   The name of a folder entry ends with `/`. A folder entry that no `dirFileName` names stops the import, or becomes [an additional note](Importing%20an%20archive.md?bookmark=files-outside-the-metadata) at the root of the archive. For this reason, a note without children needs a data file, which can be empty.
+*   The name of a folder entry ends with `/`. A folder entry that no `dirFileName` names stops the import or, at the root of the archive, becomes [an additional note](Importing%20an%20archive.md?bookmark=files-outside-the-metadata). For this reason, a note without children needs a data file, which can be empty.
 *   A [clone file](#clones) must come after the data file or the folder entry of its note.
-*   Attachment files can be anywhere.
+*   The order of the attachment files doesn't matter.
 
 > [!WARNING]
 > Don't extract an archive and pack it again with a general program, such as Windows File Explorer. These programs change the order, or leave out the folder entries. Trilium then rejects the archive, or imports it without an error but loses labels, relations and notes. To change an archive, [write a new one](Writing%20an%20archive.md?bookmark=changing-an-archive).
@@ -71,7 +71,7 @@ A writer can choose any names that follow these rules:
 *   Letters outside ASCII are the same in the metadata and in the ZIP file, including their Unicode form. `é` as one character is different from `e` with a combining accent.
 *   At the root, no name is `!!!meta.json` or `__MACOSX`.
 
-It is recommended to use short names of letters and digits, such as `n12.html` and `n12`, and not the titles of the notes. Such names avoid all problems with special characters, long names and equal titles. The title of a note is in the metadata, and the import uses the file name only when `title` is missing.
+Use short names of letters and digits, such as `n12.html` and `n12`, instead of the titles of the notes. Such names avoid all problems with special characters, long names and equal titles. The title of a note is in the metadata, and the import uses the file name only when `title` is missing.
 
 ## Clones
 
@@ -89,13 +89,13 @@ An archive in the HTML format can be viewed in a browser after it is extracted. 
 
 | File | Content |
 | --- | --- |
-| `index.html` | The start page: a frame with the navigation, and a frame with the first note that has content |
+| `index.html` | The start page: a frame with the navigation, and a frame with the first note that has a data file |
 | `navigation.html` | The tree of the notes as nested lists of links |
-| `style.css` | The style sheet of all pages |
+| `style.css` | The style sheet of the notes and the navigation |
 
 The metadata lists them as [extra files](Metadata%20file.md?bookmark=extra-files), so the import ignores them, and a reader must ignore them too. A writer can leave them out. The Markdown format doesn't have them.
 
-If the top note has a title such as `index`, `navigation` or `style.css`, its file or its folder can have [the same name](Reading%20an%20archive.md?bookmark=objects-with-the-same-path) as one of these files. The import then replaces its content.
+If the top note has a title such as `index`, `navigation` or `style.css`, its file or its folder can have [the same name](Reading%20an%20archive.md?bookmark=objects-with-the-same-path) as one of these files. The import then replaces the content of the top note with the content of that file.
 
 ## ZIP file features
 

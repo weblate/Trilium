@@ -115,7 +115,7 @@ Example:
 The schema can't check these rules:
 
 *   The value of `#iconPack` is the prefix of the CSS classes of the pack, such as `garden`. It has only letters, digits, `_` and `-`, and starts with a letter. It isn't `bx`, `cke`, `tn-brand` or the prefix of another pack.
-*   Neither the prefix nor the name of an icon is a class that Trilium's interface uses, such as `table` or `collapse`. It is recommended to start every name with the prefix, as in `garden-leaf`.
+*   Neither the prefix nor the name of an icon is a class that Trilium's interface uses, such as `table` or `collapse`. Start every name with the prefix, as in `garden-leaf`.
 *   The font is an attachment of the note with the role `file` and the MIME type `font/woff2`, `font/woff` or `font/ttf`. It has every character that a `glyph` names.
 *   [Safe import](../Importing%20an%20archive.md?bookmark=safe-import) disables the label, so the user has to enable the icon pack after the import.
 

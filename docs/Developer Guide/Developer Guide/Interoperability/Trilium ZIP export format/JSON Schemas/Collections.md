@@ -16,9 +16,9 @@ A collection is a note of the type `book`. The label `#viewType` selects its vie
 
 Every attachment has exactly this title, the role `viewConfig` and the MIME type `application/json`. A view without its attachment has default settings, so a writer can leave out all attachments of this kind. An empty file or invalid JSON leaves the collection blank. With such a `pdfHistory.json`, Trilium doesn't show the PDF file at all.
 
-It is recommended to write both the label `#viewType` and the relation `~template` to the built-in template of the view, such as `_template_board`. With the relation, the collection has the icon of its view, and the items of a calendar or a geo map have fields for their dates or their location. The tree of notes then lists neither the cards of a board nor the slides of a presentation. A writer leaves out the relation only for a board or a presentation without children, because with it, [an import through ETAPI](../Importing%20an%20archive.md?bookmark=differences-between-the-app-and-etapi) adds the example notes of the template.
+Write both the label `#viewType` and the relation `~template` to the built-in template of the view, such as `_template_board`. With the relation, the collection has the icon of its view, and the items of a calendar or a geo map have fields for their dates or their location. The tree of notes then lists neither the cards of a board nor the slides of a presentation. If a board or a presentation has no children, leave out the relation. With the relation, [an import through ETAPI](../Importing%20an%20archive.md?bookmark=differences-between-the-app-and-etapi) adds the example notes of the template.
 
-The import doesn't replace [the identifiers](../Links%20in%20an%20archive.md?bookmark=references-in-other-types-of-notes) in these files, so some settings have no effect after it. It is recommended to leave out these parts:
+The import doesn't replace [the identifiers](../Links%20in%20an%20archive.md?bookmark=references-in-other-types-of-notes) in these files, so some settings have no effect after it. Leave out these parts:
 
 *   `dashboard.json` and `presentation.json`.
 *   The columns of a board that is grouped by a relation.

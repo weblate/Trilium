@@ -47,14 +47,14 @@ The data file of a note of the type `llmChat` is a chat with an AI model. A new 
 }
 ```
 
-A chat from another program needs only `messages`. It is recommended to add `enableWebSearch` and `enableNoteTools`, usually as `false`. Without them, the chat takes over these settings from the chat that was open in the same tab before. The `content` of a message can also be a string with Markdown.
+A chat from another program needs only `messages`. Add `enableWebSearch` and `enableNoteTools` too, usually as `false`. Without them, the chat takes over these settings from the chat that was open in the same tab before. The `content` of a message can also be a string with Markdown.
 
 ## Rules that the schema can't check
 
 *   Every message has a different `id`, which has only letters and digits.
 *   The messages are in the order of the conversation. Trilium doesn't sort them by `createdAt`.
 *   The import [doesn't replace the identifiers](../Links%20in%20an%20archive.md?bookmark=references-in-other-types-of-notes) of notes and attachments in a chat. To show a picture, write a `data:` address into `url`. The user then sees the picture, but the model doesn't get it when the chat goes on.
-*   `selectedProviderId`, `permissionMode` and `allowedTools` are settings of the user. It is recommended to leave them out, and also `selectedModel` and `selectedProvider`. If the user hasn't set up this model, Trilium doesn't send the next question until the user chooses another one.
+*   `selectedProviderId`, `permissionMode` and `allowedTools` are settings of the user. Leave them out, as well as `selectedModel` and `selectedProvider`. If the user hasn't set up this model, Trilium doesn't send the next question until the user chooses another one.
 
 ## Schema
 

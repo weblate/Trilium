@@ -5,7 +5,7 @@ To read an archive, you need a ZIP library and a JSON parser, and for the text n
 
 1.  **Open the ZIP file** through its central directory. Most libraries do this by default. A library that reads the file from its beginning, such as Java's `ZipInputStream`, can fail at an empty file, because [its sizes aren't in front of the data](Archive%20layout.md?bookmark=zip-file-features).
 2.  **Read `!!!meta.json`** from the root, decode it as UTF-8 and parse it. An archive without this file isn't a Trilium export.
-3.  **Check the version.** If `appVersion` is a release of Trilium, such as `0.109.0`, it shows which of the [differences between versions](../Trilium%20ZIP%20export%20format.md?bookmark=versions) apply, even when `formatVersion` is `2`. In such an archive, an extra file `icon-color.svg` in the metadata means that the archive is [a static website](Static%20website.md), with other rules. If the field has [another text](Metadata%20file.md?bookmark=top-level-fields) or is missing, the version isn't known. Then read the archive by the rules of these pages, and ignore the fields that you don't know.
+3.  **Check the version.** If `appVersion` is a release of Trilium, such as `0.109.0`, it shows which of the [differences between versions](../Trilium%20ZIP%20export%20format.md?bookmark=versions) apply, even when `formatVersion` is `2`. In such an archive, an extra file `icon-color.svg` in the metadata means that the archive is [a static website](Static%20website.md), with other rules. If the field has [another text](Metadata%20file.md?bookmark=top-level-fields) or is missing, the version isn't known. Then read the archive by the rules of these pages, and ignore unknown fields.
 4.  **Read the tree of notes**, as [below](#reading-the-tree-of-notes), and collect the notes and their [branches](../Trilium%20ZIP%20export%20format.md?bookmark=terms).
 5.  **Read the content** of each note [by its type](Note%20content.md?bookmark=note-types). For a text note, [HTML files](Note%20content.md?bookmark=html-files) and [Markdown files](Note%20content.md?bookmark=markdown-files) have the steps.
 6.  **Replace the links** in the content with those of your program. Do this when all notes are known, because a link can lead to a note that comes later. [Finding the target of a link](Links%20in%20an%20archive.md?bookmark=finding-the-target-of-a-link) has the rules.
@@ -63,7 +63,7 @@ Archives from Trilium can also have the following problems. A reader must not st
 | A name in the metadata has half of an emoji, such as `\ud83c`. This happens in the Markdown format when Trilium shortened a long title. The half is at the end of `dirFileName`, but inside the names of files, as in `…\ud83c_photo.png`. | Replace this half with U+FFFD, as in the names of the entries, before you compare the names. |
 | Two entries differ only in case. | Read both. Don't extract such an archive on Windows or macOS, because one file replaces the other. |
 
-It is recommended to read the entries directly from the ZIP file. If you extract them first, more of these problems matter, and a name that is longer than the file system allows causes an error.
+Read the entries directly from the ZIP file. If you extract them first, more of these problems matter, and a name that is longer than the file system allows causes an error.
 
 ### Objects with the same path
 

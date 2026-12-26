@@ -1,9 +1,9 @@
 # Note content
-The data file of a note has its content. For a text note, it is an HTML page or a Markdown file, which the export makes from the stored content. For all other types, it is the content exactly as Trilium stores it, and is the same in both formats. Only in [Markdown notes](#markdown-notes) does Trilium replace some identifiers with paths.
+The data file of a note contains its content. For a text note, it is an HTML page or a Markdown file, which the export makes from the stored content. For all other types, it is the content exactly as Trilium stores it, and is the same in both formats. Only in [Markdown notes](#markdown-notes) does Trilium replace some identifiers with paths.
 
 ## Note types
 
-`type` and `mime` of the note object show what a data file has, and for a text note also `format`. The extension of the file doesn't.
+`type` and `mime` of the note object, and for a text note also `format`, determine what a data file contains. The extension of the file doesn't.
 
 | `type` | `mime` | Data file | More information |
 | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ The last column leads to the page of the User Guide about the type of note, and 
 *   **Other content**: when the user changes the type of a note, Trilium keeps the content. A web view can still have the text that it had as a text note, and the file of a canvas can be HTML. A reader must not stop when it can't parse a data file.
 *   **Empty files**: for a note with JSON, an empty file usually means that nobody has edited the note yet. For a file, a picture or an attachment, it can mean that the content was missing during the export. For example, the mobile app downloads large files only when the user opens them.
 *   **Unknown types**: a reader can keep the data file as it is, with the title, the type and the MIME type. The import accepts only the types of this table, and [the old names](../Trilium%20ZIP%20export%20format.md?bookmark=versions) of some of them. A note with another type becomes a text note, and its content is read as HTML. A program can store a format of its own in a note of the type `file`, with its own MIME type.
-*   **File names**: the label `#originalFileName` has the name of the file from which the user made a file note or an image note. The import doesn't create it, so it is recommended to add it.
+*   **File names**: the label `#originalFileName` has the name of the file from which the user made a file note or an image note. The import doesn't create it, so writers should add this label.
 
 ## HTML files
 
@@ -84,7 +84,7 @@ The result is the HTML that Trilium stores, with three differences: the links ar
 
 The page around it is only necessary when people open the file in a browser. The import takes only what is inside `<body>`, if the file has the tags `<html>`, `<head>` and `<body>` with their end tags. Write nothing before `<html>` and nothing after `</html>`, because a `<!DOCTYPE html>` or a comment there can stay in the note. From the body, the import removes the title and the two `<div>` elements if they have exactly the form above, with the same attributes in the same order. The content itself must not have a `<div class="content">` or a `<div class="ck-content">`, because the import removes these too.
 
-It is recommended to leave out the title, and to start with `<h2>`, because `<h1>` is reserved for the title of the note. The import removes an `<h1>` whose text is the title, and changes any other `<h1>` into an `<h2>`. It recognizes only an `<h1>` without attributes and with nothing but text in it. With [Safe import](Importing%20an%20archive.md?bookmark=safe-import), every other `<h1>` becomes an `<h2>` too. The next levels then also move down, up to the first level that the note doesn't have. If the content has no such `<h1>`, all headings keep their levels. The title of the note comes from the metadata, and never from the content of the file.
+Leave out the title, and start with `<h2>`, because `<h1>` is reserved for the title of the note. The import removes an `<h1>` whose text is the title, and changes any other `<h1>` into an `<h2>`. It recognizes only an `<h1>` without attributes and with nothing but text in it. With [Safe import](Importing%20an%20archive.md?bookmark=safe-import), every other `<h1>` becomes an `<h2>` too. The next levels then also move down, up to the first level that the note doesn't have. If the content has no such `<h1>`, all headings keep their levels. The title of the note comes from the metadata, and never from the content of the file.
 
 ## Markdown files
 
@@ -121,14 +121,14 @@ Some HTML elements aren't the same as in the HTML format:
 *   An `<aside>` without attributes is at the right side and has a color. In the HTML format, it is centered and has none. For more information, see [Aside blocks](https://docs.triliumnotes.org/user-guide/concepts/import-export/markdown/supported-syntax#aside-blocks).
 *   `<details>` has no class, and a `<table>` usually isn't in a `<figure class="table">`.
 
-**To read a file**, take the title from the metadata. If the first line is `#`, a space, the title and a carriage return, remove it before you parse the file. Trilium doesn't escape the title, so a parser can make another text of it. Then use a Markdown parser with these additions, which also accepts HTML. In ordinary text, the export writes a `\` before the characters that have a meaning in Markdown, but not before `==` and `~~`. It does this inside web addresses too: `https://example.com/a_b` becomes `https://example.com/a\_b`. If your parser makes a link of such an address, remove the `\` from it.
+**To read a file**, take the title from the metadata. If the first line is `#`, a space, the title and a carriage return, remove it before you parse the file. Trilium doesn't escape the title, so a parser can interpret characters in the title as Markdown. Then use a Markdown parser with these additions, which also accepts HTML. In ordinary text, the export writes a `\` before the characters that have a meaning in Markdown, but not before `==` and `~~`. It does this inside web addresses too: `https://example.com/a_b` becomes `https://example.com/a\_b`. If your parser turns such an address into a link, remove the `\` from it.
 
 **To write a file:**
 
 *   Set `format` to `markdown`. Without this field, the import reads the file as HTML.
 *   Leave out the line with the title, and use the levels 2 to 6 for the headings. If there is a heading of the first level that isn't the title, the import moves all headings down by one level.
 *   Write a `\` before `$`, `==`, `[[` and the `@` of an email address in ordinary text, as in `\$5` and `a\==b`. Not every Markdown library does this. Otherwise, `$5 or 6$` becomes a formula, `a==b && c==d` becomes highlighted text, `[[x]]` becomes a link to a note that doesn't exist, and the address becomes a link that [the import damages](Links%20in%20an%20archive.md?bookmark=what-the-import-changes).
-*   Leave an empty line between an HTML tag on a line of its own, such as `<aside>` or `</aside>`, and the Markdown after it. Otherwise, the Markdown stays as it is.
+*   Leave an empty line between an HTML tag on a line of its own, such as `<aside>` or `</aside>`, and the Markdown after it. If the empty line is missing, the Markdown isn't parsed.
 *   Two spaces or a `\` at the end of a line make a line break. A line break alone doesn't.
 *   The import cleans HTML in Markdown files in the same way as [Safe import](Importing%20an%20archive.md?bookmark=safe-import), even when Safe import is disabled.
 *   Write labels into the metadata, not into YAML front matter. In an archive with metadata, the front matter becomes text.
@@ -148,11 +148,11 @@ Markdown files lack these parts of a text note, which the HTML format keeps:
 
 ### Markdown notes
 
-A _Markdown note_ is a code note whose source is Markdown. It has the `type` `code` and the `mime` `text/x-markdown`, `text/markdown` or `text/x-gfm`, but no `format`. Its data file is the source as the user wrote it, in both formats, without an additional line with the title. Trilium only replaces the addresses of notes and attachments in `[text](address)` and `![description](address)` with [paths](Links%20in%20an%20archive.md?bookmark=links-in-markdown-notes). Code, comments and formulas stay as they are. Up to v0.109.0, Trilium also replaced the addresses in them. A title after such an address, as in `[text](address "title")`, is lost.
+A _Markdown note_ is a code note whose source is Markdown. It has the `type` `code` and the `mime` `text/x-markdown`, `text/markdown` or `text/x-gfm`, but no `format`. Its data file is the source as the user wrote it, in both formats, without an additional line with the title. Trilium only replaces the addresses of notes and attachments in `[text](address)` and `![description](address)` with [paths](Links%20in%20an%20archive.md?bookmark=links-in-markdown-notes). Addresses in code, comments and formulas aren't replaced. Up to v0.109.0, Trilium replaced them too. A title after such an address, as in `[text](address "title")`, is lost.
 
 ## Attachments
 
-An attachment file has the content of the attachment without any change, apart from [its encoding](#character-encoding). The `role` in the metadata shows what the attachment is for:
+An attachment file contains the content of the attachment without any change, apart from [its encoding](#character-encoding). The `role` in the metadata shows what the attachment is for:
 
 | Role | Content |
 | --- | --- |
@@ -183,10 +183,10 @@ For some types of notes, Trilium stores a picture of the content, which it shows
 
 ## Protected notes
 
-What an archive has of [a protected note](https://docs.triliumnotes.org/user-guide/concepts/notes/protected-notes) depends on the export:
+What an archive contains of [a protected note](https://docs.triliumnotes.org/user-guide/concepts/notes/protected-notes) depends on the export:
 
 *   If the user has entered the password in the app, and the protected session is still open, the content is in the archive **without encryption**. Nothing in the metadata shows that the note was protected, and the import creates an ordinary note.
-*   Otherwise, and always in an export through ETAPI, the note object has the title `[protected]` and no `dataFileName`, and its protected attachments are missing. Its type, its attributes and its children are there. A protected note without children has neither a data file nor a folder, so the import leaves it out. The real title can still be in the archive, as the text of a link in another note.
+*   Otherwise, and always in an export through ETAPI, the note object has the title `[protected]` and no `dataFileName`, and its protected attachments are missing. The note object still contains its type, its attributes and its children. A protected note without children has neither a data file nor a folder, so the import leaves it out. The real title can still be in the archive, as the text of a link in another note.
 
 If the user imports an archive below a protected note while the protected session is open, Trilium protects the new notes, but not their attachments. For this reason, a later export can have attachments of a note with the title `[protected]`.
 

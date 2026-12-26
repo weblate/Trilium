@@ -167,7 +167,7 @@ The content of a note uses an attachment as a picture, a link or an embed. In a 
 | Canvas, spreadsheet | 30 days after the user has changed the note for the first time |
 | All other types | Never |
 
-For this reason, files that a text note only collects are better as notes of type `file`. Trilium never removes the following attachments:
+For this reason, if a text note merely collects files, store them as file notes instead. Trilium never removes the following attachments:
 
 *   **The picture of a diagram or a drawing**, such as `mermaid-export.svg`. Trilium shows it in lists and in other notes. When the user opens a canvas, a Mermaid diagram or a handwriting note, Trilium creates the missing picture. For a mind map or a spreadsheet, it does this only when the user changes the note. Without the picture, the card of the note in the list of its parent is empty, or shows a broken picture for a spreadsheet. You can add the picture to prevent this. [Pictures of notes](Note%20content.md?bookmark=pictures-of-notes) has the title for each type.
 *   **Attachments with a role that Trilium doesn't know.** A program can keep data of its own in an attachment with its own role, such as `exampleData`. The user sees it only in the list of attachments of the note, and Trilium exports it again with the note.
@@ -180,7 +180,7 @@ After every change, the ZIP file still needs its entries in [the order that the 
 
 | Change | What to do |
 | --- | --- |
-| A new title | Change the `title` of the note object and of its clone objects. The files can keep their names. In the Markdown format, the data file of a text note usually starts with [a line with the title](Note%20content.md?bookmark=markdown-files). Remove this line, because the import makes a heading of an old title. |
+| A new title | Change the `title` of the note object and of its clone objects. The files can keep their names. In the Markdown format, the data file of a text note usually starts with [a line with the title](Note%20content.md?bookmark=markdown-files). Remove this line, because the import turns the old title into a heading. |
 | A new note | Follow [the steps](#steps-for-writing-an-archive) for this note. |
 | A note moves | Move its object into the `children` of the new parent, and its files into the folder of this parent, with everything below them. If the folder already has a file with the same name, choose another name. Then change the links in the moved files, and all links that lead to them. Leave out `notePath`, which the import doesn't read. |
 | A new clone of a note | Add [a clone object](Metadata%20file.md?bookmark=clone-objects) and its file. In the metadata, the clone object can come before the note object. |
@@ -225,7 +225,7 @@ After every change, the ZIP file still needs its entries in [the order that the 
 
 ## Troubleshooting an import
 
-The first rows are messages of the import, which are also in Trilium's log. In the other cases, the import ends without an error.
+The first eight rows show the import's error messages, which are also in Trilium's log. In the other cases, the import ends without an error.
 
 | Result of the import | Cause |
 | --- | --- |

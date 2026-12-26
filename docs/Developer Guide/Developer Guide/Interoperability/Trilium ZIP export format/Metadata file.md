@@ -1,5 +1,5 @@
 # Metadata file
-`!!!meta.json` is a JSON file in UTF-8 at the root of an archive. It describes the tree of notes, with their types, attributes and order, and names the files that have the content and the attachments of each note. This page is about `formatVersion` 2, as Trilium v0.109.0 writes and reads it. Without this file, Trilium treats the archive as [a plain ZIP file](Importing%20an%20archive.md?bookmark=archives-without-metadata).
+`!!!meta.json` is a JSON file in UTF-8 at the root of an archive. It describes the tree of notes, with their types, attributes and order, and lists the files containing the content and the attachments of each note. This page is about `formatVersion` 2, as Trilium v0.109.0 writes and reads it. Without this file, Trilium treats the archive as [a plain ZIP file](Importing%20an%20archive.md?bookmark=archives-without-metadata).
 
 ## Structure
 
@@ -81,7 +81,7 @@ In the tables below, the column _Required_ shows whether a writer must write the
 | `mime` | string | Yes | The MIME type of the content. For types without content, it is an empty string. |
 | `attributes` | array | No, no attributes | The labels and relations of the note itself, as [attribute objects](#attribute-objects). Attributes that the note inherits aren't in the list. |
 | `format` | string | Yes for a text note in Markdown. For other text notes, `html`. | The format of the data file of a text note: `html` or `markdown`. Trilium writes it only for text notes. The JSON Schema requires it for every text note, and rejects it for all other types. With `markdown`, the import converts the content of most other types to HTML too. |
-| `dataFileName` | string | Yes for a note without children. Otherwise, the note has no content without it. | The name of the [data file](Archive%20layout.md?bookmark=files-and-folders-of-a-note). The file can be empty. Trilium leaves the field out when the note has children and no content, or when it couldn't read a protected note. |
+| `dataFileName` | string | Yes for a note without children. If the field is missing from a note with children, the note is imported without content. | The name of the [data file](Archive%20layout.md?bookmark=files-and-folders-of-a-note). The file can be empty. Trilium leaves the field out when the note has children and no content, or when it couldn't read a protected note. |
 | `attachments` | array | No, no attachments | The [attachment objects](#attachment-objects). Trilium sorts them by `attachmentId`, but their order has no meaning. |
 | `dirFileName` | string | With `children` | The name of the [folder](Archive%20layout.md?bookmark=files-and-folders-of-a-note) with the files of the children. Only notes with children have it. |
 | `children` | array | No, no children | The next level of the tree. Only notes with children have it. The list is empty if the export left out all of them. |
@@ -117,7 +117,7 @@ A writer can add files of its own with such objects, for example a `README.txt`.
 | --- | --- | --- | --- |
 | `type` | string | Yes | `label` or `relation` |
 | `name` | string | Yes | The name, without the `#` or the `~` that Trilium shows before it. A label whose name starts with `label:` or `relation:` is [a definition](https://docs.triliumnotes.org/user-guide/advanced-usage/attributes/promoted-attributes) of another attribute. |
-| `value` | string | Yes for a relation. For a label, the value is empty without it. | The value of a label, or the `noteId` of the target of a relation |
+| `value` | string | Yes for a relation. A label without a value gets an empty value. | The value of a label, or the `noteId` of the target of a relation |
 | `isInheritable` | boolean | No, `false` | Whether the notes below this one [inherit](https://docs.triliumnotes.org/user-guide/advanced-usage/attributes/attribute-inheritance) the attribute |
 | `position` | integer | No, but the order of the attributes can change | The sort key among the attributes of the note. The order of the array has no meaning. |
 
@@ -138,7 +138,7 @@ A writer can add files of its own with such objects, for example a `README.txt`.
 
 `noteId` and `attachmentId` connect the parts of an archive. Relations, clone objects and [some links](Links%20in%20an%20archive.md?bookmark=links-in-text-notes) name a note by its identifier.
 
-The identifiers come from the document in which the archive was made. Most of them have 12 letters and digits. An identifier can have 4 to 128 characters from `A-Z`, `a-z`, `0-9` and `_`. It is recommended to use random characters, because the import fails for a few words, such as `constructor`.
+The identifiers come from the document in which the archive was made. Most of them have 12 letters and digits. An identifier can have 4 to 128 characters from `A-Z`, `a-z`, `0-9` and `_`. Use random characters, because the import fails for a few words, such as `constructor`.
 
 `root` is the note at the top of every document, and an identifier that starts with `_` belongs to [a note that Trilium creates itself](https://docs.triliumnotes.org/user-guide/advanced-usage/hidden-notes). A relation can refer to such a note, even if the note isn't in the archive. However, [Safe import](Importing%20an%20archive.md?bookmark=safe-import) leaves out relations to `root`. For other notes outside the archive, see [Attributes](Importing%20an%20archive.md?bookmark=attributes).
 
@@ -151,7 +151,7 @@ A reader that [starts with the tree](Reading%20an%20archive.md?bookmark=reading-
 The import starts with the files instead, and finds the object of each path in these steps:
 
 1.  Remove a `/` at the start and at the end of the path. Split the rest at each `/`, and start with the `files` of the metadata as the list.
-2.  For each part of the path, find the first object in the list whose `dataFileName` or `dirFileName` is equal to the part. For the next part, the `children` of this object are the list.
+2.  For each part of the path, find the first object in the list whose `dataFileName` or `dirFileName` matches the part. For the next part, the `children` of this object are the list.
 3.  If no object matches the last part, search the `attachments` of all note objects in the list for this `dataFileName`. The path then leads to an attachment file.
 4.  If nothing matches, the file isn't in the metadata.
 
@@ -307,7 +307,7 @@ This is the metadata of [the example](../Trilium%20ZIP%20export%20format.md?book
 
 The schema below uses JSON Schema draft 2020-12, and is made for metadata that a writer creates. The metadata of Trilium v0.109.0 is valid too, except in a few [irregular archives](Reading%20an%20archive.md?bookmark=irregular-archives), for example with an empty `dirFileName`.
 
-Except in the objects of extra files, the schema rejects fields that aren't on this page. A reader must do the opposite, and ignore the fields that it doesn't know. A schema can't compare values in different places: [the checklist](Writing%20an%20archive.md?bookmark=checklist) has the other conditions.
+Except in the objects of extra files, the schema rejects fields that aren't on this page. Readers, however, must ignore unknown fields. A schema can't compare values in different places: [the checklist](Writing%20an%20archive.md?bookmark=checklist) has the other conditions.
 
 ```json
 {

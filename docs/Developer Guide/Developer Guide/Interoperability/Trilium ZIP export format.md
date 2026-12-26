@@ -1,5 +1,5 @@
 # Trilium ZIP export format
-Trilium exports a [note](https://docs.triliumnotes.org/user-guide/concepts/notes) and its descendants as a ZIP archive. In HTML and Markdown exports, `!!!meta.json` describes [the tree of notes](https://docs.triliumnotes.org/user-guide/concepts/navigation/tree-concepts) with their [labels and relations](https://docs.triliumnotes.org/user-guide/advanced-usage/attributes), and names the files with their content and [attachments](https://docs.triliumnotes.org/user-guide/concepts/notes/attachments). Some notes appear [only in the metadata](Trilium%20ZIP%20export%20format/Archive%20layout.md?bookmark=files-and-folders-of-a-note).
+Trilium exports a [note](https://docs.triliumnotes.org/user-guide/concepts/notes) and its descendants as a ZIP archive. In HTML and Markdown exports, `!!!meta.json` describes [the tree of notes](https://docs.triliumnotes.org/user-guide/concepts/navigation/tree-concepts) with their [labels and relations](https://docs.triliumnotes.org/user-guide/advanced-usage/attributes), and lists the files containing their content and [attachments](https://docs.triliumnotes.org/user-guide/concepts/notes/attachments). Some notes appear [only in the metadata](Trilium%20ZIP%20export%20format/Archive%20layout.md?bookmark=files-and-folders-of-a-note).
 
 Other programs can read such an archive without Trilium, or write one that Trilium imports. This guide covers version 2 of the format, as implemented in Trilium v0.109.0. [Versions](#versions) lists what changed before and after this release.
 
@@ -84,7 +84,7 @@ style.css                            the styles of the pages
 *   **The export** and **the import**: the parts of Trilium that write and read archives.
 *   **Reader** and **writer**: a program that reads or writes archives, other than Trilium.
 
-The words _must_ and _must not_ mark what a program has to do so that the other side can use the archive. _It is recommended_ marks advice.
+The words _must_ and _must not_ mark what a program has to do so that the other side can use the archive. Advice is an instruction with its reason, such as "Use random characters, because the import fails for a few words".
 
 ## Export formats
 
@@ -94,7 +94,7 @@ The user chooses a format for the text notes. The interface and the API have dif
 | --- | --- | --- | --- |
 | _Text as HTML_ | `html` | HTML pages, with a navigation for a browser | Yes, with almost no loss |
 | _Text as Markdown_ | `markdown` | Markdown files. [Some formatting is lost.](Trilium%20ZIP%20export%20format/Note%20content.md?bookmark=what-the-markdown-format-loses) | Yes |
-| _Static website_ | `share` | Rendered pages for a web server | No. The import can't restore the notes. Instead, it makes notes of the rendered pages and of other files of the website. |
+| _Static website_ | `share` | Rendered pages for a web server | No. The import can't restore the notes. Instead, it turns the rendered pages and other files of the website into notes. |
 
 The HTML format and the Markdown format have the same metadata and the same files, except for text notes, clones and [the files for a browser](Trilium%20ZIP%20export%20format/Archive%20layout.md?bookmark=files-for-a-browser). Unless a page says otherwise, this guide describes these two formats. The third one has a page of its own, [Static website](Trilium%20ZIP%20export%20format/Static%20website.md). _OPML outline_, another choice in the same menu, isn't a ZIP archive.
 
@@ -137,7 +137,7 @@ curl -H "Authorization: $TOKEN" -H "Content-Type: application/zip" --data-binary
 
 ## Versions
 
-`formatVersion` is `2` in all archives since Trilium v0.60.0, although later versions added fields and changed details. For this reason, a reader ignores fields that it doesn't know, and uses `appVersion` to recognize an older archive.
+`formatVersion` is `2` in all archives since Trilium v0.60.0, although later versions added fields and changed details. For this reason, readers must ignore unknown fields, and can use `appVersion` to recognize an older archive.
 
 Archives from older versions have these differences:
 

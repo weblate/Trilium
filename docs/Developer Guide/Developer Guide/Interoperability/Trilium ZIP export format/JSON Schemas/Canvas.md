@@ -80,13 +80,13 @@ A drawing inside a text note is an attachment with the role `file`, the MIME typ
 
 *   No two elements have the same `id`, even in different canvases. Random text is the safest. If the user selects a line or an arrow, and then opens another canvas in the same tab, a shape with the same `id` can't be moved there.
 *   In a canvas note, `appState` has `scrollX`, `scrollY`, `zoom` and `gridModeEnabled`. Without them, the canvas takes over the view of the canvas that was open in the same tab before, and its shapes can be out of sight.
-*   `fileId` is a key in `files`, or the title of an attachment of the same note with the role `image`. Trilium uses attachments for a canvas note, and usually `files` for a drawing in a text note. It is recommended to use the SHA-1 hash of the picture. If two canvases have different pictures with the same `fileId`, the second canvas that the user opens in a tab shows the picture of the first.
+*   `fileId` is a key in `files`, or the title of an attachment of the same note with the role `image`. Trilium uses attachments for a canvas note, and usually `files` for a drawing in a text note. Use the SHA-1 hash of the picture. If two canvases have different pictures with the same `fileId`, the second canvas that the user opens in a tab shows the picture of the first.
 *   The `width` and the `height` of a text are large enough, because Trilium doesn't measure the text, and cuts off what doesn't fit. The height is the number of lines × `fontSize` × `lineHeight`. For the width, count 0.6 × `fontSize` for each character of the longest line, 0.7 for a capital letter, 1 for a Chinese, Japanese or Korean character, and 1.4 for an emoji.
 *   The import [doesn't replace the identifier](../Links%20in%20an%20archive.md?bookmark=references-in-other-types-of-notes) in a `link` to a note.
 
 ## Schema
 
-It is recommended to give every shape all the fields of the examples. Trilium adds missing fields only to the first canvas that the user opens in a tab, and to a drawing that the user can edit in a text note, with `data-editable="true"`. In the next canvas of the tab, a shape without `angle` is invisible, for example, and so is a rectangle, a line or an arrow without `roughness`. In a drawing that the user can't edit, all shapes are at the wrong place if one of them has no `angle`, or if a line or an arrow has no `roughness`. The schema requires the fields that matter in these cases.
+Give every shape all the fields of the examples. Trilium adds missing fields only to the first canvas that the user opens in a tab, and to a drawing that the user can edit in a text note, with `data-editable="true"`. In the next canvas of the tab, a shape without `angle` is invisible, for example, and so is a rectangle, a line or an arrow without `roughness`. In a drawing that the user can't edit, all shapes are at the wrong place if one of them has no `angle`, or if a line or an arrow has no `roughness`. The schema requires the fields that matter in these cases.
 
 Canvases of older versions can lack some of these fields, such as `lineHeight`. In this case, use the defaults of Excalidraw:
 
